@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Dashboard — SmartLorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #ff6b00;
+      --orange-hover: #e55a00;
+      --navy: #0d1b2a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-light: #fffbeb;
+      --info: #3b82f6;
+      --info-light: #eff6ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .nav-links a { margin-left: 14px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--orange); }
+    .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th { background: #f1f5f9; text-align: left; padding: 12px; font-size: 13px; font-weight: 700; color: #475569; }
+    td { padding: 14px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-pending { background: var(--warning-light); color: var(--warning); }
+    .badge-assigned { background: var(--info-light); color: var(--info); }
+    .badge-intransit { background: #fdf2f8; color: #db2777; }
+    .badge-delivered { background: var(--success-light); color: var(--success); }
+    .btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 12px; text-decoration: none; display: inline-block; }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">🚚 SmartLorry <span style="font-size: 14px; color: var(--muted); font-weight: 500;">/ Customer Dashboard</span></div>
+      <div class="nav-links">
+        <a href="index.html">← Back to Site</a>
+        <a href="index.html#hire">+ New Booking</a>
+        <a href="driver.html">Driver Portal</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </header>
+
+    <div class="stats-grid" id="statsArea"></div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 18px; color: var(--navy);">Shipment Records</h2>
+        <input id="searchInput" placeholder="🔍 Search shipments..." style="padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);" />
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table id="bookingsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pickup</th>
+              <th>Destination</th>
+              <th>Date</th>
+              <th>Cargo</th>
+              <th>Status</th>
+              <th>Driver</th>
+              <th>Progress</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getBookings() {
+      try {
+        const rawData = localStorage.getItem('smartlorry_data');
+        if (rawData) {
+          const parsed = JSON.parse(rawData);
+          if (parsed && parsed.bookings) return parsed.bookings;
+        }
+        const rawBookings = localStorage.getItem('smartlorry_bookings');
+        if (rawBookings) return JSON.parse(rawBookings);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveBookings(arr) {
+      localStorage.setItem('smartlorry_bookings', JSON.stringify(arr));
+      try {
+        const rawData = localStorage.getItem('smartlorry_data');
+        if (rawData) {
+          const parsed = JSON.parse(rawData);
+          parsed.bookings = arr;
+          localStorage.setItem('smartlorry_data', JSON.stringify(parsed));
+        }
+      } catch (e) {}
+      render();
+    }
+
+    function render() {
+      const arr = getBookings();
+      const total = arr.length;
+      const active = arr.filter(b => b.status !== 'Delivered').length;
+      const delivered = arr.filter(b => b.status === 'Delivered').length;
+
+      document.getElementById('statsArea').innerHTML = `
+        <div class="stat-card"><div class="stat-val">${total}</div><div class="stat-lbl">TOTAL SHIPMENTS</div></div>
+        <div class="stat-card"><div class="stat-val">${active}</div><div class="stat-lbl">ACTIVE IN TRANSIT</div></div>
+        <div class="stat-card"><div class="stat-val">${delivered}</div><div class="stat-lbl">SUCCESSFULLY DELIVERED</div></div>
+      `;
+
+      const tbody = document.querySelector('#bookingsTable tbody');
+      tbody.innerHTML = '';
+
+      if (arr.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--muted); padding: 24px;">No shipments created yet. <a href="index.html" style="color: var(--orange);">Create your first booking</a>.</td></tr>';
+        return;
+      }
+
+      arr.forEach(b => {
+        const tr = document.createElement('tr');
+        const statusClass = (b.status || 'Pending').toLowerCase().replace(/\s+/g, '');
+        tr.innerHTML = `
+          <td><strong>${b.id}</strong></td>
+          <td>${b.pickup}</td>
+          <td>${b.drop}</td>
+          <td>${b.date || '-'}</td>
+          <td>${b.goods || (b.weight + ' kg')}</td>
+          <td><span class="badge badge-${statusClass}">${b.status}</span></td>
+          <td>${b.driver || '<span style="color: var(--muted)">Unassigned</span>'}</td>
+          <td><strong>${b.progress || 0}%</strong></td>
+          <td>
+            <button class="btn btn-primary" onclick="track('${b.id}')">Track</button>
+            <button class="btn btn-outline" onclick="view('${b.id}')">Invoice</button>
+            <button class="btn btn-danger" onclick="removeBooking('${b.id}')">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function track(id) {
+      localStorage.setItem('smartlorry_current', id);
+      window.location.href = 'index.html#tracking';
+    }
+
+    function view(id) {
+      const b = getBookings().find(x => x.id === id) || {};
+      alert(`SMARTLORRY SHIPMENT INVOICE\n=============================\nID: ${b.id}\nCorridor: ${b.pickup} ➔ ${b.drop}\nDate: ${b.date}\nStatus: ${b.status} (${b.progress || 0}%)\nDriver: ${b.driver || 'Pending'}\nContact: ${b.phone || '-'}\nAddress: ${b.address || '-'}\nEst Fare: ₹${(b.amount || 15000).toLocaleString()}`);
+    }
+
+    function removeBooking(id) {
+      if (!confirm('Delete shipment ' + id + '?')) return;
+      const updated = getBookings().filter(x => x.id !== id);
+      saveBookings(updated);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const q = this.value.toLowerCase().trim();
+      document.querySelectorAll('#bookingsTable tbody tr').forEach(r => {
+        r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    window.addEventListener('load', render);
+  </script>
+</body>
+</html>

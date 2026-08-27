@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Driver Console — SmartLorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #ff6b00;
+      --navy: #0d1b2a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --info: #3b82f6;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .nav-links a { margin-left: 14px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--orange); }
+    .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 20px; }
+    .driver-box { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+    input, select { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; }
+    .btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; text-decoration: none; }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th { background: #f1f5f9; text-align: left; padding: 12px; font-size: 13px; font-weight: 700; color: #475569; }
+    td { padding: 14px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">🚚 SmartLorry <span style="font-size: 14px; color: var(--muted); font-weight: 500;">/ Driver Portal</span></div>
+      <div class="nav-links">
+        <a href="index.html">← Site</a>
+        <a href="dashboard.html">Customer Hub</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="driver-box">
+        <label style="font-weight: 700;">Select Driver Profile:</label>
+        <select id="driverSelect" onchange="loadForDriver()" style="flex: 1; max-width: 300px;">
+          <option value="Arun Kumar">Arun Kumar (TN38-AB-4821)</option>
+          <option value="Senthil Nathan">Senthil Nathan (TN45-CC-1902)</option>
+          <option value="Karthik Raja">Karthik Raja (TN66-DE-8833)</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadForDriver()">Refresh Assigned Jobs</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 18px; color: var(--navy); margin-bottom: 8px;">My Assigned Highway Dispatches</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pickup</th>
+              <th>Destination</th>
+              <th>Vehicle</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="driverBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getStore() {
+      try {
+        const rawData = localStorage.getItem('smartlorry_data');
+        if (rawData) return JSON.parse(rawData);
+      } catch (e) {}
+      return { bookings: [] };
+    }
+
+    function saveStore(data) {
+      localStorage.setItem('smartlorry_data', JSON.stringify(data));
+      localStorage.setItem('smartlorry_bookings', JSON.stringify(data.bookings || []));
+      loadForDriver();
+    }
+
+    function loadForDriver() {
+      const name = document.getElementById('driverSelect').value;
+      const data = getStore();
+      const arr = (data.bookings || []).filter(b => b.driver && b.driver.toLowerCase() === name.toLowerCase());
+      const tbody = document.getElementById('driverBookingsBody');
+      tbody.innerHTML = '';
+
+      if (arr.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--muted); padding: 20px;">No trips assigned to ${name} right now.</td></tr>`;
+        return;
+      }
+
+      arr.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.id}</strong></td>
+          <td>${b.pickup}</td>
+          <td>${b.drop}</td>
+          <td>${b.truck}</td>
+          <td><strong>${b.progress || 0}%</strong></td>
+          <td><span style="font-weight: 600; color: ${b.status === 'Delivered' ? '#10b981' : '#ff6b00'}">${b.status}</span></td>
+          <td>
+            <button class="btn btn-outline" onclick="updateProgress('${b.id}', 15)">+15% GPS</button>
+            <button class="btn btn-primary" onclick="markDelivered('${b.id}')">Delivered</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateProgress(id, inc) {
+      const data = getStore();
+      const b = data.bookings.find(x => x.id === id);
+      if (b) {
+        b.progress = Math.min(100, (b.progress || 0) + inc);
+        if (b.progress >= 100) b.status = 'Delivered';
+        else b.status = 'In Transit';
+        saveStore(data);
+      }
+    }
+
+    function markDelivered(id) {
+      const data = getStore();
+      const b = data.bookings.find(x => x.id === id);
+      if (b) {
+        b.progress = 100;
+        b.status = 'Delivered';
+        saveStore(data);
+      }
+    }
+
+    window.addEventListener('load', loadForDriver);
+  </script>
+</body>
+</html>

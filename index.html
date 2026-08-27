@@ -1,0 +1,2645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartLorry — Smart Freight. Real Visibility. Better Decisions.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+  :root {
+    --orange: #ff6b00;
+    --orange-hover: #e55a00;
+    --orange-light: #fff4ec;
+    --navy: #0d1b2a;
+    --navy-light: #1b2d42;
+    --navy-dark: #070e17;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --success-light: #ecfdf5;
+    --warning: #f59e0b;
+    --warning-light: #fffbeb;
+    --info: #3b82f6;
+    --info-light: #eff6ff;
+    --danger: #ef4444;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+    --radius: 14px;
+    --max-width: 1240px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; font-size: 14px; }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+
+  /* Topbar */
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(13, 27, 42, 0.2);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff6b00, #ff8c38);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.4);
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+  .brand-subtitle {
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  .nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .nav button {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .nav button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .nav button.active {
+    color: #fff;
+    background: var(--orange);
+    box-shadow: 0 2px 8px rgba(255, 107, 0, 0.3);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary:hover {
+    background: var(--orange-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: var(--orange-light);
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-pending, .badge-dispatched { background: var(--info-light); color: var(--info); }
+  .badge-assigned { background: var(--info-light); color: var(--info); }
+  .badge-transit, .badge-intransit { background: #fff7ed; color: var(--orange); border: 1px solid #fdba74; }
+  .badge-neardestination { background: var(--warning-light); color: var(--warning); border: 1px solid #fde68a; }
+  .badge-delivered { background: var(--success-light); color: var(--success); border: 1px solid #a7f3d0; }
+
+  /* Hero Section */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .hero-left h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  /* Form Elements */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+  }
+  input[type='text'], input[type='date'], input[type='datetime-local'], input[type='number'], input[type='password'], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+  }
+  textarea { min-height: 80px; resize: vertical; }
+
+  /* Hero Visual (Right Side) */
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #102132;
+    box-shadow: 0 20px 50px rgba(2, 10, 23, 0.12);
+  }
+
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* ========================================================
+     FLEET PORTFOLIO GRID & CARD STYLES (IMAGE LEFT, INFO RIGHT)
+  ======================================================== */
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .fleet-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+
+  .fleet-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .fleet-image {
+    width: 110px;
+    height: 105px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .fleet-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .fleet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .fleet-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .fleet-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .fleet-specs {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .fleet-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Tables */
+  .table-container {
+    overflow-x: auto;
+    margin-top: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    color: #1e293b;
+  }
+  tr:hover td {
+    background: #f8fafc;
+  }
+
+  /* ========================================================
+     GPS REALISTIC TRACKING MAP STYLING
+  ======================================================== */
+  .gps-telematics-wrapper {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .gps-map-frame {
+    background: #0f172a;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    border: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 490px;
+  }
+
+  .gps-map-hud-top {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .gps-live-tag {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    pointer-events: auto;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: livePulse 1.8s infinite;
+  }
+
+  @keyframes livePulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  .gps-mode-badge {
+    background: rgba(255, 107, 0, 0.2);
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    color: #ffae72;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .gps-map-controls {
+    position: absolute;
+    right: 16px;
+    bottom: 20px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .map-ctrl-btn {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .map-ctrl-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: scale(1.05);
+  }
+
+  .gps-map-hud-bottom {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #fff;
+    font-size: 12px;
+  }
+  .hud-stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .hud-stat-label {
+    font-size: 10px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .hud-stat-value {
+    font-size: 14px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .gps-map-canvas-container {
+    width: 100%;
+    height: 100%;
+    min-height: 490px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gps-svg-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transform-origin: center center;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .map-bg-grid {
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 1;
+  }
+  .map-secondary-road {
+    fill: none;
+    stroke: #1e293b;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .map-highway-base {
+    fill: none;
+    stroke: #334155;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .map-active-corridor-glow {
+    fill: none;
+    stroke: rgba(255, 107, 0, 0.25);
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .map-active-corridor {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .map-active-corridor-dash {
+    fill: none;
+    stroke: #ffedd5;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 8 14;
+    animation: highwayFlow 1.2s linear infinite;
+  }
+
+  @keyframes highwayFlow {
+    from { stroke-dashoffset: 22; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .checkpoint-circle {
+    fill: #0f172a;
+    stroke: #94a3b8;
+    stroke-width: 3;
+    transition: all 0.3s ease;
+  }
+  .checkpoint-circle.passed {
+    fill: var(--orange);
+    stroke: #ffedd5;
+  }
+  .checkpoint-label {
+    fill: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    paint-order: stroke;
+    stroke: #0f172a;
+    stroke-width: 3px;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+
+  .truck-marker-group {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+  .truck-marker-group:hover {
+    filter: drop-shadow(0 0 12px rgba(255, 107, 0, 0.9));
+  }
+  .truck-radar-wave {
+    fill: rgba(255, 107, 0, 0.2);
+    stroke: var(--orange);
+    stroke-width: 1.5;
+    animation: radarPing 2s infinite ease-out;
+    transform-origin: center;
+  }
+  @keyframes radarPing {
+    0% { r: 12; opacity: 1; }
+    100% { r: 36; opacity: 0; }
+  }
+
+  .truck-popup-box {
+    position: absolute;
+    z-index: 35;
+    background: rgba(13, 27, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid var(--orange);
+    border-radius: 14px;
+    padding: 16px;
+    color: #fff;
+    width: 260px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: none;
+    animation: popupScale 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: auto;
+  }
+  .truck-popup-box.show {
+    display: block;
+  }
+  @keyframes popupScale {
+    from { opacity: 0; transform: translate(-50%, -100%) scale(0.85); }
+    to { opacity: 1; transform: translate(-50%, -120%) scale(1); }
+  }
+
+  .dossier-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dossier-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+  }
+  .dossier-row:last-child {
+    border-bottom: none;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 27, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.show {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .modal-close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 300;
+    font-weight: 500;
+    border-left: 4px solid var(--orange);
+    animation: slideUp 0.3s ease;
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+  }
+  .stat-val { font-size: 24px; font-weight: 800; color: var(--navy); }
+  .stat-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile Navigation */
+  .mobile-nav {
+    display: none;
+    background: var(--navy-light);
+    padding: 12px 20px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mobile-nav.open {
+    display: flex;
+  }
+  .mobile-nav button {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .mobile-nav button.active {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  @media(max-width: 1080px) {
+    .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media(max-width: 980px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual, .hero-visual img { min-height: 340px; }
+    .gps-telematics-wrapper { grid-template-columns: 1fr; }
+    .gps-map-frame { min-height: 380px; }
+    .nav { display: none; }
+    .mobile-toggle { display: block; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  @media(max-width: 640px) {
+    .fleet-grid { grid-template-columns: 1fr; }
+    .fleet-card { grid-template-columns: 95px 1fr; gap: 12px; padding: 12px; }
+    .fleet-image { width: 95px; height: 95px; }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="logo">SL</div>
+        <div>
+          <div class="brand-title">SmartLorry</div>
+          <div class="brand-subtitle">Smart Freight. Real Visibility.</div>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <button data-section="home" class="active" onclick="navigateTo('home')">Home</button>
+        <button data-section="hire" onclick="navigateTo('hire')">Hire Truck</button>
+        <button data-section="routes" onclick="navigateTo('routes')">Routes</button>
+        <button data-section="tracking" onclick="navigateTo('tracking')">Live Tracking</button>
+        <button data-section="dash_customer" onclick="navigateTo('dash_customer')">Customer Hub</button>
+        <button data-section="dash_driver" onclick="navigateTo('dash_driver')">Driver</button>
+        <button data-section="dash_admin" onclick="navigateTo('dash_admin')">Admin</button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="btn-ghost" id="userMenuBtn" onclick="openAuthModal()">👤 <span id="currentUserLabel">Login</span></button>
+        <button class="btn-primary" onclick="openBookingModal('t1')">+ New Booking</button>
+        <button class="mobile-toggle" onclick="toggleMobileNav()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <button data-section="home" class="active" onclick="navigateTo('home'); toggleMobileNav()">Home</button>
+    <button data-section="hire" onclick="navigateTo('hire'); toggleMobileNav()">Hire Truck</button>
+    <button data-section="routes" onclick="navigateTo('routes'); toggleMobileNav()">Popular Routes</button>
+    <button data-section="tracking" onclick="navigateTo('tracking'); toggleMobileNav()">Live Tracking</button>
+    <button data-section="dash_customer" onclick="navigateTo('dash_customer'); toggleMobileNav()">Customer Hub</button>
+    <button data-section="dash_driver" onclick="navigateTo('dash_driver'); toggleMobileNav()">Driver Portal</button>
+    <button data-section="dash_admin" onclick="navigateTo('dash_admin'); toggleMobileNav()">Admin Panel</button>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== SECTION: HOME ==================== -->
+    <section id="home" class="section">
+      <div class="hero">
+        <div class="card hero-left">
+          <h1>Move your freight smarter, faster & safer</h1>
+          <p class="muted">India's leading intelligent logistics network. Instant freight estimation, verified drivers, and real-time GPS tracking.</p>
+
+          <!-- Booking / Estimation Box -->
+          <div class="form-grid" style="margin-top: 20px;">
+            <div class="form-group">
+              <label for="pickup">Pickup City</label>
+              <input id="pickup" type="text" value="Coimbatore" placeholder="Origin city" />
+            </div>
+            <div class="form-group">
+              <label for="drop">Delivery City</label>
+              <input id="drop" type="text" value="Chennai" placeholder="Destination city" />
+            </div>
+            <div class="form-group">
+              <label for="goods">Goods Category</label>
+              <select id="goods">
+                <option value="General">General Merchandise</option>
+                <option value="Textiles">Textiles & Garments</option>
+                <option value="FMCG">FMCG & Groceries</option>
+                <option value="Electronics">Electronics & Hardware</option>
+                <option value="Machinery">Industrial Machinery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="weight">Cargo Weight (kg)</label>
+              <input id="weight" type="number" value="1500" placeholder="e.g. 1500" />
+            </div>
+            <div class="form-group">
+              <label for="truck_type">Select Truck Model</label>
+              <select id="truck_type">
+                <option value="29">Tata Ace (1.25T) — ₹29/km</option>
+                <option value="32">Ashok Leyland Bada Dost (2T) — ₹32/km</option>
+                <option value="35" selected>14ft Eicher Pro (3.5T) — ₹35/km</option>
+                <option value="40">17ft Eicher Pro (5T) — ₹40/km</option>
+                <option value="55">20ft Container (10T) — ₹55/km</option>
+                <option value="72">32ft Multi-Axle Container (18T) — ₹72/km</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pickup_date">Pickup Date</label>
+              <input id="pickup_date" type="date" />
+            </div>
+            <div class="form-group full" style="display: flex; gap: 12px; margin-top: 10px;">
+              <button class="btn-primary" style="flex: 1;" id="btnEstimate" onclick="estimateFare()">⚡ Calculate Fare Estimate</button>
+              <button class="btn-outline" style="flex: 1;" onclick="openBookingModal()">📋 Book Now</button>
+            </div>
+          </div>
+
+          <!-- Fare Result & AI Recommendation Cards -->
+          <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="card" style="padding: 16px; background: #fafafa;">
+              <div style="font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 6px;">💰 Fare Breakdown</div>
+              <div id="fareSummary" class="muted" style="font-size: 13px;">Click "Calculate Fare Estimate" to preview toll, fuel, and total rate.</div>
+            </div>
+            <div class="card" style="padding: 16px; background: #fafafa;">
+              <div style="font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 6px;">🤖 AI Vehicle Advisor</div>
+              <div id="aiRecommend" class="muted" style="font-size: 13px;">Intelligent truck matching based on weight & payload volume.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Clean Large Realistic Commercial Lorry Image (NO OVERLAYS) -->
+        <div class="hero-visual">
+          <img
+            id="heroImg"
+            src="hero_lorry.jpg"
+            alt="SmartLorry commercial freight lorry"
+            loading="eager"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d5?auto=format&fit=crop&w=1600&q=80';"
+          />
+        </div>
+      </div>
+
+      <!-- ==================== FLEET PORTFOLIO SECTION ==================== -->
+      <div style="height: 28px;"></div>
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800; color: var(--navy);">SmartLorry Fleet Portfolio</h2>
+            <p class="muted">Tailored commercial vehicles from 1.25 Ton mini-trucks to 18 Ton heavy multi-axle freight containers.</p>
+          </div>
+          <button class="btn-outline" onclick="navigateTo('hire')">View All & Hire →</button>
+        </div>
+        <div id="truckList" class="fleet-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: HIRE TRUCK ==================== -->
+    <section id="hire" class="section" style="display: none;">
+      <div class="card">
+        <h2 style="font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px;">Hire a Truck — Advanced Freight Booking</h2>
+        <p class="muted" style="margin-bottom: 20px;">Provide detailed loading specifications, dimensions, and consignee contact details.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--navy);">📍 Origin & Pickup Details</h3>
+            <div class="form-group">
+              <label>Pickup City</label>
+              <input id="adv_pickup_city" type="text" value="Coimbatore" placeholder="e.g. Coimbatore" />
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Warehouse / Pickup Address</label>
+              <textarea id="adv_pickup_address" placeholder="Door No, Street, Landmark, PIN code">Plot 14, SIDCO Industrial Estate, Kurichi, Coimbatore - 641021</textarea>
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Pickup Date & Time</label>
+              <input id="adv_pickup_datetime" type="datetime-local" />
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Shipper Contact Name & Phone</label>
+              <input id="adv_pickup_contact" type="text" value="Rajesh Kumar (+91 98401 23456)" />
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--navy);">🎯 Consignee & Delivery Details</h3>
+            <div class="form-group">
+              <label>Delivery City</label>
+              <input id="adv_drop_city" type="text" value="Chennai" placeholder="e.g. Chennai" />
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Destination Address</label>
+              <textarea id="adv_drop_address" placeholder="Delivery street, Landmark, PIN code">Door 88, Ambattur Industrial Estate, Chennai - 600058</textarea>
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Receiver Name</label>
+              <input id="adv_receiver" type="text" value="Murugan Traders" />
+            </div>
+            <div class="form-group" style="margin-top: 10px;">
+              <label>Receiver Contact Phone</label>
+              <input id="adv_receiver_phone" type="text" value="+91 94440 98765" />
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">
+          <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--navy);">📦 Cargo Specifications</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label>Goods Category</label>
+              <select id="adv_goods">
+                <option>General Merchandise</option>
+                <option>Textiles & Yarns</option>
+                <option>Engineering Parts</option>
+                <option>Fragile Electronics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input id="adv_weight" type="number" value="2500" />
+            </div>
+            <div class="form-group">
+              <label>Packages / Boxes</label>
+              <input id="adv_packages" type="number" value="45" />
+            </div>
+            <div class="form-group">
+              <label>Truck Type</label>
+              <select id="adv_truck">
+                <option value="Tata Ace (1.25T)">Tata Ace (1.25T)</option>
+                <option value="Bada Dost (2T)">Bada Dost (2T)</option>
+                <option value="14ft Eicher (3.5T)" selected>14ft Eicher (3.5T)</option>
+                <option value="17ft Eicher (5T)">17ft Eicher (5T)</option>
+                <option value="20ft Container (10T)">20ft Container (10T)</option>
+                <option value="32ft Container (18T)">32ft Container (18T)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button class="btn-ghost" style="color: var(--text); border-color: var(--border);" onclick="navigateTo('home')">Cancel</button>
+            <button class="btn-primary" onclick="submitAdvancedBooking()">🚀 Submit & Confirm Advanced Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: ROUTES ==================== -->
+    <section id="routes" class="section" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--navy);">Popular Hub Routes & Transit Times</h2>
+            <p class="muted">Scheduled daily departures with fixed upfront rates and full GPS visibility.</p>
+          </div>
+          <button class="btn-primary" onclick="openBookingModal()">+ Custom Route</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Route Corridor</th>
+                <th>Distance</th>
+                <th>Avg. Transit Time</th>
+                <th>Indicative Base Fare</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="routesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: LIVE TELEMATICS & GPS TRACKING ==================== -->
+    <section id="tracking" class="section" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--navy);">Live Telematics & GPS Fleet Radar</h2>
+            <p class="muted">Real-time continuous highway checkpoint telemetry & driver dispatch stream.</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="btn-outline" onclick="selectActiveTrackingPrompt()">🔍 Switch Shipment</button>
+            <button class="btn-primary" id="btnToggleAnim" onclick="toggleMapAnimation()">⏸ Pause GPS</button>
+          </div>
+        </div>
+
+        <div class="gps-telematics-wrapper">
+          <!-- Realistic Road-Map Canvas Frame -->
+          <div class="gps-map-frame">
+            <!-- Top HUD -->
+            <div class="gps-map-hud-top">
+              <div class="gps-live-tag">
+                <div class="live-dot"></div>
+                <span>DEMO LIVE GPS</span>
+                <span class="gps-mode-badge">Simulated Mode</span>
+              </div>
+              <div style="background: rgba(15,23,42,0.85); backdrop-filter: blur(8px); padding: 6px 12px; border-radius: 8px; font-size: 11px; color: #94a3b8; border: 1px solid rgba(255,255,255,0.1);">
+                Corridor: <strong style="color: #fff;">NH-544 ➔ NH-48</strong>
+              </div>
+            </div>
+
+            <!-- Map Controls -->
+            <div class="gps-map-controls">
+              <button class="map-ctrl-btn" title="Zoom In" onclick="zoomMap(0.15)">＋</button>
+              <button class="map-ctrl-btn" title="Zoom Out" onclick="zoomMap(-0.15)">−</button>
+              <button class="map-ctrl-btn" title="Recenter View" onclick="recenterMap()">🎯</button>
+              <button class="map-ctrl-btn" id="ctrlPauseBtn" title="Pause / Resume" onclick="toggleMapAnimation()">⏸</button>
+            </div>
+
+            <!-- Bottom HUD Stats -->
+            <div class="gps-map-hud-bottom">
+              <div class="hud-stat-item">
+                <span class="hud-stat-label">Telemetry Speed</span>
+                <span class="hud-stat-value" id="hudSpeed">58 km/h</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-stat-label">Current Checkpoint</span>
+                <span class="hud-stat-value" id="hudCheckpoint" style="color: var(--orange);">Coimbatore Hub</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-stat-label">Calculated ETA</span>
+                <span class="hud-stat-value" id="hudEta">03:45 PM</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-stat-label">Status</span>
+                <span class="hud-stat-value" id="hudStatus">In Transit</span>
+              </div>
+            </div>
+
+            <!-- Interactive Truck Popup Tooltip -->
+            <div class="truck-popup-box" id="truckPopup">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--orange);">🚚 Freight Truck (14ft Eicher)</div>
+                  <div style="font-size: 11px; color: #94a3b8;">Tracking ID: <strong id="popTrackId" style="color:#fff;">SL-159620</strong></div>
+                </div>
+                <button onclick="closeTruckPopup()" style="background:transparent; border:none; color:#94a3b8; font-size:14px; cursor:pointer;">✕</button>
+              </div>
+              <div style="font-size: 12px; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+                <div>📍 Location: <strong id="popLocation">Salem</strong></div>
+                <div>⚡ Speed: <strong id="popSpeed">58 km/h</strong></div>
+                <div>📊 Progress: <strong id="popProgress">52%</strong></div>
+                <div>⏱ ETA: <strong id="popEta">03:45 PM</strong></div>
+                <div>👤 Driver: <strong>Arun Kumar</strong></div>
+                <div>🏷️ Status: <span class="badge badge-transit" id="popBadge" style="font-size:10px; padding:2px 6px;">In Transit</span></div>
+              </div>
+            </div>
+
+            <!-- SVG Vector Map Canvas -->
+            <div class="gps-map-canvas-container" id="mapCanvasContainer">
+              <svg class="gps-svg-map" id="gpsSvgMap" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="mapVignette" cx="50%" cy="50%" r="70%">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="100%" stop-color="#090d16" />
+                  </radialGradient>
+
+                  <filter id="truckShadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.6" />
+                  </filter>
+                </defs>
+
+                <rect width="900" height="520" fill="url(#mapVignette)" />
+
+                <g class="map-bg-grid">
+                  <line x1="0" y1="100" x2="900" y2="100" />
+                  <line x1="0" y1="200" x2="900" y2="200" />
+                  <line x1="0" y1="300" x2="900" y2="300" />
+                  <line x1="0" y1="400" x2="900" y2="400" />
+                  <line x1="150" y1="0" x2="150" y2="520" />
+                  <line x1="300" y1="0" x2="300" y2="520" />
+                  <line x1="450" y1="0" x2="450" y2="520" />
+                  <line x1="600" y1="0" x2="600" y2="520" />
+                  <line x1="750" y1="0" x2="750" y2="520" />
+                </g>
+
+                <g>
+                  <path class="map-secondary-road" d="M 430, 275 Q 400, 160, 360, 60" />
+                  <text x="360" y="50" fill="#64748b" font-size="10" font-weight="700">NH-44 ➔ Bangalore</text>
+
+                  <path class="map-secondary-road" d="M 120, 420 Q 90, 460, 40, 500" />
+                  <text x="45" y="490" fill="#64748b" font-size="10" font-weight="700">NH-544 ➔ Kochi</text>
+
+                  <path class="map-secondary-road" d="M 240, 355 Q 260, 430, 300, 500" />
+                  <text x="305" y="495" fill="#64748b" font-size="10" font-weight="700">NH-81 ➔ Madurai</text>
+
+                  <path class="map-highway-base" d="M 120, 420 C 210, 385, 330, 320, 430, 275 S 620, 195, 780, 95" />
+                </g>
+
+                <path id="activeRouteGlow" class="map-active-corridor-glow" d="M 120, 420 C 210, 385, 330, 320, 430, 275 S 620, 195, 780, 95" />
+                <path id="activeRoutePath" class="map-active-corridor" d="M 120, 420 C 210, 385, 330, 320, 430, 275 S 620, 195, 780, 95" />
+                <path id="activeRouteDash" class="map-active-corridor-dash" d="M 120, 420 C 210, 385, 330, 320, 430, 275 S 620, 195, 780, 95" />
+
+                <!-- Checkpoint Nodes -->
+                <g id="checkpointsGroup">
+                  <g transform="translate(120, 420)">
+                    <circle class="checkpoint-circle" r="8" id="cp_0" />
+                    <circle r="4" fill="#ff6b00" />
+                    <text class="checkpoint-label" x="-8" y="24">📍 Coimbatore Hub</text>
+                  </g>
+
+                  <g transform="translate(245, 360)">
+                    <circle class="checkpoint-circle" r="6" id="cp_1" />
+                    <text class="checkpoint-label" x="12" y="4">Avinashi</text>
+                  </g>
+
+                  <g transform="translate(430, 275)">
+                    <circle class="checkpoint-circle" r="7" id="cp_2" />
+                    <text class="checkpoint-label" x="14" y="4">Salem Junction</text>
+                  </g>
+
+                  <g transform="translate(585, 205)">
+                    <circle class="checkpoint-circle" r="6" id="cp_3" />
+                    <text class="checkpoint-label" x="12" y="4">Villupuram</text>
+                  </g>
+
+                  <g transform="translate(695, 145)">
+                    <circle class="checkpoint-circle" r="6" id="cp_4" />
+                    <text class="checkpoint-label" x="12" y="4">Chengalpattu</text>
+                  </g>
+
+                  <g transform="translate(780, 95)">
+                    <circle class="checkpoint-circle" r="9" id="cp_5" />
+                    <circle r="5" fill="#10b981" />
+                    <text class="checkpoint-label" x="-10" y="-16">🏁 Chennai Hub</text>
+                  </g>
+                </g>
+
+                <!-- MOVING LORRY MARKER -->
+                <g id="movingTruckGroup" class="truck-marker-group" onclick="handleTruckClick(event)" filter="url(#truckShadow)">
+                  <circle class="truck-radar-wave" cx="0" cy="0" r="18" />
+                  <circle cx="0" cy="0" r="18" fill="#0d1b2a" stroke="#ff6b00" stroke-width="3" />
+                  <g transform="translate(-11, -11) scale(0.9)">
+                    <text x="0" y="18" font-size="18">🚚</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Shipment Dossier Card -->
+          <div class="dossier-card">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="font-size: 16px; color: var(--navy); font-weight: 800;">Shipment Dossier</h3>
+                <span id="dossierStatusBadge" class="badge badge-transit">In Transit</span>
+              </div>
+
+              <!-- Animated Progress Bar -->
+              <div style="margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+                  <span class="muted">Corridor Completion</span>
+                  <strong id="dossierProgressText" style="color: var(--orange);">42%</strong>
+                </div>
+                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                  <div id="dossierProgressBar" style="width: 42%; background: linear-gradient(90deg, #ff6b00, #10b981); height: 100%; transition: width 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <div id="dossierDetails">
+                <div class="dossier-row">
+                  <span class="muted">Tracking ID:</span>
+                  <strong id="dossierId">SL-159620</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Corridor:</span>
+                  <strong>Coimbatore ➔ Chennai</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Vehicle:</span>
+                  <strong>Freight Truck (14ft Eicher)</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Assigned Driver:</span>
+                  <strong>Arun Kumar</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Current Location:</span>
+                  <strong id="dossierLocation" style="color: var(--orange);">Salem</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Estimated Arrival:</span>
+                  <strong id="dossierEta">03:45 PM</strong>
+                </div>
+                <div class="dossier-row">
+                  <span class="muted">Distance Remaining:</span>
+                  <strong id="dossierDistRem">290 km</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+              <button class="btn-outline" onclick="contactDriverDemo()">📞 Call Driver Console</button>
+              <button class="btn-primary" onclick="triggerFastForwardDemo()">⚡ Jump Next Checkpoint</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: CUSTOMER HUB ==================== -->
+    <section id="dash_customer" class="section" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--navy);">Customer Freight Hub</h2>
+            <p class="muted">Manage all active shipments, invoices, and booking requests.</p>
+          </div>
+          <button class="btn-primary" onclick="openBookingModal()">+ Create Booking</button>
+        </div>
+
+        <div class="stats-grid" id="custStats"></div>
+
+        <div style="margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <h3 style="font-size: 16px; color: var(--navy);">Shipment Ledger</h3>
+            <input id="bookingSearch" placeholder="🔍 Search by ID, City, or Status..." style="max-width: 320px;" />
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Corridor</th>
+                  <th>Pickup Date</th>
+                  <th>Vehicle</th>
+                  <th>Status</th>
+                  <th>Driver</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="myBookings"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: DRIVER PORTAL ==================== -->
+    <section id="dash_driver" class="section" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--navy);">Driver Freight Console</h2>
+            <p class="muted">Accept available loads, broadcast checkpoint milestones, and update deliveries.</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-outline" onclick="toggleMapAnimation()">📡 Toggle GPS Stream</button>
+            <button class="btn-primary" onclick="driverPingLocation()">📍 Send Checkpoint Ping</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="card" style="background: #fafafa;">
+            <h3 style="font-size: 16px; color: var(--navy); margin-bottom: 12px;">Available Dispatch Loads</h3>
+            <div id="driverLoads" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+
+          <div class="card" style="background: #fafafa;">
+            <h3 style="font-size: 16px; color: var(--navy); margin-bottom: 12px;">My Active Assigned Trips</h3>
+            <div id="driverActiveTrips" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: ADMIN PANEL ==================== -->
+    <section id="dash_admin" class="section" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--navy);">Admin Fleet Operations</h2>
+            <p class="muted">Full operational control over multi-truck fleet tracking, driver assignments, and vehicle statuses.</p>
+          </div>
+          <button class="btn-primary" onclick="resetDemoData()">🔄 Reset Demo Data</button>
+        </div>
+
+        <div class="stats-grid" id="adminStats"></div>
+
+        <div style="margin-top: 14px;">
+          <h3 style="font-size: 16px; color: var(--navy); margin-bottom: 10px;">Multi-Vehicle Fleet Tracking Overview</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle ID</th>
+                  <th>Corridor</th>
+                  <th>Truck Model</th>
+                  <th>Current Checkpoint</th>
+                  <th>Telemetry Status</th>
+                  <th>Assigned Driver</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminFleetTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- BOOKING MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 style="font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px;">Book Smart Freight</h2>
+      <p class="muted" style="margin-bottom: 16px;">Instant reservation with automated driver dispatch.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Pickup Location</label>
+          <input id="modal_pickup" type="text" placeholder="Coimbatore" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Destination</label>
+          <input id="modal_drop" type="text" placeholder="Chennai" />
+        </div>
+        <div class="form-group">
+          <label>Goods Category</label>
+          <select id="modal_goods">
+            <option>General Cargo</option>
+            <option>Textiles</option>
+            <option>FMCG</option>
+            <option>Electronics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estimated Weight (kg)</label>
+          <input id="modal_weight" type="number" value="1500" />
+        </div>
+        <div class="form-group">
+          <label>Truck Type</label>
+          <select id="modal_truck">
+            <option value="Tata Ace (1.25T)">Tata Ace (1.25T)</option>
+            <option value="Bada Dost (2T)">Bada Dost (2T)</option>
+            <option value="14ft Eicher (3.5T)" selected>14ft Eicher (3.5T)</option>
+            <option value="17ft Eicher (5T)">17ft Eicher (5T)</option>
+            <option value="20ft Container (10T)">20ft Container (10T)</option>
+            <option value="32ft Container (18T)">32ft Container (18T)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pickup Date</label>
+          <input id="modal_date" type="date" />
+        </div>
+        <div class="form-group full">
+          <label>Complete Loading Address</label>
+          <textarea id="modal_address" placeholder="Address & Landmark">Industrial Estate, Coimbatore</textarea>
+        </div>
+        <div class="form-group full">
+          <label>Contact Phone Number</label>
+          <input id="modal_phone" type="text" value="+91 98401 23456" />
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn-ghost" style="color: var(--text); border-color: var(--border);" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmBooking()">✅ Confirm & Create Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUCK DETAIL MODAL (WITH LARGE REALISTIC VEHICLE IMAGE) -->
+  <div id="truckDetailBackdrop" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeTruckModal()">✕</button>
+      <div id="truckModalContent"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authBackdrop" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 420px;">
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      <h2 id="authTitle" style="font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px;">Login</h2>
+      <p class="muted" style="margin-bottom: 16px;">Sign in to your SmartLorry account</p>
+      <div id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+  /* ========================================================
+     SMARTLORRY CORE APPLICATION LOGIC
+  ======================================================== */
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(message) {
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.style.display = 'block';
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 2800);
+  }
+
+  /* ---------------- Navigation & Hash Routing ---------------- */
+  function navigateTo(sectionId) {
+    document.querySelectorAll('main .section').forEach(s => s.style.display = 'none');
+    
+    let target = $(sectionId);
+    if (!target) {
+      target = $('home');
+      sectionId = 'home';
+    }
+    target.style.display = 'block';
+
+    document.querySelectorAll('.nav button, .mobile-nav button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.section === sectionId);
+    });
+
+    if (window.location.hash !== '#' + sectionId) {
+      history.replaceState(null, null, '#' + sectionId);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (sectionId === 'dash_customer' || sectionId === 'dash_driver' || sectionId === 'dash_admin') {
+      renderDashboards();
+    } else if (sectionId === 'tracking') {
+      ensureMapPathInitialized();
+    }
+  }
+
+  function handleHashChange() {
+    const hash = window.location.hash.replace('#', '').trim();
+    if (hash) {
+      navigateTo(hash);
+    } else {
+      navigateTo('home');
+    }
+  }
+
+  window.addEventListener('hashchange', handleHashChange);
+
+  function toggleMobileNav() {
+    $('mobileNav').classList.toggle('open');
+  }
+
+  /* ---------------- Canonical Fleet Catalog ---------------- */
+  const CANONICAL_TRUCKS = [
+    {
+      id: 't1',
+      name: 'Tata Ace',
+      cap: '1.25 Ton',
+      category: 'Light Commercial',
+      rate: 29,
+      rating: 4.6,
+      dimensions: '7ft × 4.8ft × 4.8ft',
+      img: 'truck_tata_ace.jpg',
+      fallbackImg: 'truck_tata_ace.jpg',
+      bestFor: 'FMCG, Small parcels, Urban city deliveries, Light retail freight'
+    },
+    {
+      id: 't2',
+      name: 'Bada Dost',
+      cap: '2 Ton',
+      category: 'Light Commercial',
+      rate: 32,
+      rating: 4.7,
+      dimensions: '9.8ft × 5.8ft × 5.8ft',
+      img: 'truck_bada_dost.jpg',
+      fallbackImg: 'truck_bada_dost.jpg',
+      bestFor: 'Textiles, Wholesale market distribution, Food grains, Intercity distribution'
+    },
+    {
+      id: 't3',
+      name: '14ft Eicher Pro',
+      cap: '3.5 Ton',
+      category: 'Medium Duty',
+      rate: 35,
+      rating: 4.8,
+      dimensions: '14ft × 6.5ft × 6.5ft',
+      img: 'truck_eicher_14ft.jpg',
+      fallbackImg: 'truck_eicher_14ft.jpg',
+      bestFor: 'Industrial machinery, Raw materials, Hardware supplies, Steel components'
+    },
+    {
+      id: 't4',
+      name: '17ft Eicher Pro',
+      cap: '5 Ton',
+      category: 'Medium Duty',
+      rate: 40,
+      rating: 4.7,
+      dimensions: '17ft × 7ft × 7ft',
+      img: 'truck_eicher_17ft.jpg',
+      fallbackImg: 'truck_eicher_17ft.jpg',
+      bestFor: 'Industrial spare parts, Bulk textiles & yarns, Paper reels, Packaged goods'
+    },
+    {
+      id: 't5',
+      name: '20ft Container',
+      cap: '10 Ton',
+      category: 'Heavy Container',
+      rate: 55,
+      rating: 4.9,
+      dimensions: '20ft × 8ft × 8.5ft',
+      img: 'truck_container_20ft.jpg',
+      fallbackImg: 'truck_container_20ft.jpg',
+      bestFor: 'Export consignments, Electronics, Palletized cargo, High-value merchandise'
+    },
+    {
+      id: 't6',
+      name: '32ft Container',
+      cap: '18 Ton',
+      category: 'Multi-Axle Container',
+      rate: 72,
+      rating: 4.9,
+      dimensions: '32ft × 8ft × 8.5ft',
+      img: 'truck_container_32ft.jpg',
+      fallbackImg: 'truck_container_32ft.jpg',
+      bestFor: 'Automotive freight, Heavy multi-axle freight, Long-haul inter-state corridors'
+    }
+  ];
+
+  /* ---------------- Data Layer & Self-Healing Store ---------------- */
+  const DEFAULT_DATA = {
+    users: [
+      { id: 'u1', name: 'ACME Logistics', email: 'acme@logistics.com', role: 'customer' },
+      { id: 'd1', name: 'Arun Kumar', phone: '+91 99001 12233', role: 'driver', vehicle: 'Freight Truck', rating: 4.8 }
+    ],
+    drivers: [
+      { id: 'd1', name: 'Arun Kumar', phone: '+91 99001 12233', vehicle: 'Freight Truck', rating: 4.8, active: true },
+      { id: 'd2', name: 'Senthil Nathan', phone: '+91 98401 55667', vehicle: 'Container Lorry', rating: 4.7, active: true },
+      { id: 'd3', name: 'Karthik Raja', phone: '+91 94433 77889', vehicle: 'Heavy Transport', rating: 4.9, active: true }
+    ],
+    trucks: CANONICAL_TRUCKS,
+    routes: [
+      { from: 'Coimbatore', to: 'Chennai', dist: 500, transit: '1-2 days', rate: 35 },
+      { from: 'Coimbatore', to: 'Bangalore', dist: 350, transit: '1 day', rate: 35 },
+      { from: 'Coimbatore', to: 'Kochi', dist: 190, transit: 'Same day', rate: 35 },
+      { from: 'Coimbatore', to: 'Hyderabad', dist: 900, transit: '2-3 days', rate: 35 },
+      { from: 'Coimbatore', to: 'Madurai', dist: 220, transit: 'Same day', rate: 35 },
+      { from: 'Coimbatore', to: 'Mumbai', dist: 1350, transit: '3-4 days', rate: 35 }
+    ],
+    bookings: [
+      {
+        id: 'SL-159620',
+        pickup: 'Coimbatore',
+        drop: 'Chennai',
+        date: new Date().toISOString().slice(0, 10),
+        weight: 2500,
+        truck: '14ft Eicher Pro (3.5T)',
+        goods: 'Textiles & Garments',
+        phone: '+91 98401 23456',
+        address: 'SIDCO Industrial Estate, Kurichi, Coimbatore',
+        status: 'In Transit',
+        driver: 'Arun Kumar',
+        driverId: 'd1',
+        progress: 42,
+        checkpoint: 'Salem',
+        amount: 17500,
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'SL-519284',
+        pickup: 'Coimbatore',
+        drop: 'Bangalore',
+        date: new Date().toISOString().slice(0, 10),
+        weight: 1200,
+        truck: 'Tata Ace (1.25T)',
+        goods: 'Electronics',
+        phone: '+91 94440 11223',
+        address: 'Peelamedu, Coimbatore',
+        status: 'In Transit',
+        driver: 'Senthil Nathan',
+        driverId: 'd2',
+        progress: 65,
+        checkpoint: 'Hosur Border',
+        amount: 10150,
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'SL-329481',
+        pickup: 'Coimbatore',
+        drop: 'Kochi',
+        date: new Date().toISOString().slice(0, 10),
+        weight: 3200,
+        truck: '17ft Eicher Pro (5T)',
+        goods: 'Machinery Parts',
+        phone: '+91 91234 56789',
+        address: 'Ganapathy, Coimbatore',
+        status: 'Near Destination',
+        driver: 'Karthik Raja',
+        driverId: 'd3',
+        progress: 88,
+        checkpoint: 'Aluva Hub',
+        amount: 7600,
+        createdAt: new Date().toISOString()
+      }
+    ]
+  };
+
+  function getStore() {
+    let data = null;
+    try {
+      const raw = localStorage.getItem('smartlorry_data');
+      if (raw) data = JSON.parse(raw);
+    } catch (e) {}
+
+    if (!data) {
+      data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    // Force canonical trucks to fix any cached corrupt images/undefined fields
+    data.trucks = JSON.parse(JSON.stringify(CANONICAL_TRUCKS));
+
+    if (!data.bookings || data.bookings.length === 0) {
+      data.bookings = JSON.parse(JSON.stringify(DEFAULT_DATA.bookings));
+    }
+    if (!data.routes || data.routes.length === 0) {
+      data.routes = JSON.parse(JSON.stringify(DEFAULT_DATA.routes));
+    }
+    if (!data.drivers || data.drivers.length === 0) {
+      data.drivers = JSON.parse(JSON.stringify(DEFAULT_DATA.drivers));
+    }
+
+    localStorage.setItem('smartlorry_data', JSON.stringify(data));
+    localStorage.setItem('smartlorry_bookings', JSON.stringify(data.bookings));
+    return data;
+  }
+
+  function saveStore(data) {
+    data.trucks = CANONICAL_TRUCKS;
+    localStorage.setItem('smartlorry_data', JSON.stringify(data));
+    localStorage.setItem('smartlorry_bookings', JSON.stringify(data.bookings || []));
+  }
+
+  function resetDemoData() {
+    if (confirm('Reset all demo bookings and restore sample fleet data?')) {
+      localStorage.removeItem('smartlorry_data');
+      localStorage.removeItem('smartlorry_bookings');
+      localStorage.removeItem('smartlorry_current');
+      getStore();
+      renderAll();
+      showToast('Demo data restored successfully');
+    }
+  }
+
+  /* ---------------- Fleet Portfolio Renderer ---------------- */
+  function renderTrucks() {
+    const data = getStore();
+    const container = $('truckList');
+    if (!container) return;
+    container.innerHTML = '';
+
+    data.trucks.forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'fleet-card';
+
+      const payloadVal = t.cap || t.payload || '1.25 Ton';
+      const categoryVal = t.category || t.type || 'Light Commercial';
+      const dimVal = t.dimensions || t.dim || 'Standard';
+      const rateVal = t.rate || 35;
+      const ratingVal = t.rating || 4.7;
+      const imgVal = t.img || 'truck_tata_ace.jpg';
+      const fallbackVal = t.fallbackImg || imgVal;
+
+      el.innerHTML = `
+        <div class="fleet-image">
+          <img
+            src="${imgVal}"
+            alt="${t.name} commercial cargo truck"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${fallbackVal}';"
+          />
+        </div>
+        <div class="fleet-info">
+          <div class="fleet-title">${t.name}</div>
+          <div class="fleet-meta">Payload: <strong>${payloadVal}</strong> • ${categoryVal}</div>
+          <div class="fleet-specs">
+            <div>Dim: <strong>${dimVal}</strong></div>
+            <div>Rate: <strong style="color: var(--orange);">₹${rateVal}/km</strong> • Rating: ${ratingVal} ★</div>
+          </div>
+          <div class="fleet-actions">
+            <button class="btn-outline" style="padding: 6px 12px; font-size: 12px; flex: 1;" onclick="viewTruckDetails('${t.id}')">Details</button>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 12px; flex: 1;" onclick="openBookingModal('${t.id}')">Book Now</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(el);
+    });
+  }
+
+  function renderRoutes() {
+    const data = getStore();
+    const table = $('routesTable');
+    if (!table) return;
+    table.innerHTML = '';
+
+    data.routes.forEach(r => {
+      const indicative = Math.round(r.dist * 35);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${r.from} ➔ ${r.to}</strong></td>
+        <td>${r.dist} km</td>
+        <td><span class="badge badge-assigned">${r.transit}</span></td>
+        <td><strong style="color: var(--orange);">₹${indicative.toLocaleString()}</strong></td>
+        <td>
+          <button class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="selectRouteQuick('${r.from}', '${r.to}')">Book Route</button>
+        </td>
+      `;
+      table.appendChild(tr);
+    });
+  }
+
+  function selectRouteQuick(from, to) {
+    $('pickup').value = from;
+    $('drop').value = to;
+    $('adv_pickup_city').value = from;
+    $('adv_drop_city').value = to;
+    openBookingModal();
+    showToast(`Corridor selected: ${from} → ${to}`);
+  }
+
+  /* ---------------- Fare Estimation ---------------- */
+  function estimateFare() {
+    const from = $('pickup').value.trim() || 'Coimbatore';
+    const to = $('drop').value.trim() || 'Chennai';
+    const weight = Number($('weight').value) || 0;
+    const rate = Number($('truck_type').value) || 35;
+    const goods = $('goods').value;
+
+    const data = getStore();
+    const route = data.routes.find(r => r.to.toLowerCase() === to.toLowerCase()) || { dist: 450 };
+    const dist = route.dist;
+
+    const base = Math.round(dist * rate);
+    const toll = Math.round(dist * 1.8);
+    const fuel = Math.round(dist * 0.7);
+    const handling = Math.round(300 + (weight > 2000 ? 500 : 200));
+    const gst = Math.round((base + handling) * 0.18);
+    const total = base + toll + fuel + handling + gst;
+
+    $('fareSummary').innerHTML = `
+      <div style="font-weight: 700; color: var(--navy);">${from} ➔ ${to} (${dist} km)</div>
+      <div style="margin-top: 6px; line-height: 1.6;">
+        Base Rate: ₹${base.toLocaleString()} • Toll: ₹${toll.toLocaleString()}<br>
+        Fuel Surcharge: ₹${fuel.toLocaleString()} • Handling: ₹${handling}<br>
+        GST (18%): ₹${gst.toLocaleString()}
+      </div>
+      <div style="margin-top: 8px; font-size: 15px; font-weight: 800; color: var(--orange);">
+        Estimated Total: ₹${total.toLocaleString()}
+      </div>
+    `;
+
+    let rec = data.trucks[0];
+    if (weight > 10000) rec = data.trucks[5];
+    else if (weight > 5000) rec = data.trucks[4];
+    else if (weight > 3000) rec = data.trucks[3];
+    else if (weight > 1500) rec = data.trucks[2];
+    else if (weight > 1000) rec = data.trucks[1];
+
+    $('aiRecommend').innerHTML = `
+      <div style="font-weight: 700; color: var(--navy);">${rec.name} (${rec.cap})</div>
+      <div style="margin-top: 4px; color: #475569;">${rec.bestFor}</div>
+      <div style="margin-top: 6px; font-size: 12px; color: var(--success); font-weight: 600;">
+        ✓ 98% Optimal Capacity Fit for ${weight} kg ${goods}
+      </div>
+    `;
+
+    showToast('Fare estimate calculated!');
+  }
+
+  /* ---------------- Booking Modals & Flow ---------------- */
+  function openBookingModal(truckId) {
+    const pickupVal = $('pickup') ? $('pickup').value : 'Coimbatore';
+    const dropVal = $('drop') ? $('drop').value : 'Chennai';
+    const weightVal = $('weight') ? $('weight').value : '1500';
+
+    $('modal_pickup').value = pickupVal || 'Coimbatore';
+    $('modal_drop').value = dropVal || 'Chennai';
+    $('modal_weight').value = weightVal || '1500';
+    
+    const today = new Date().toISOString().slice(0, 10);
+    $('modal_date').value = $('pickup_date').value || today;
+
+    if (truckId) {
+      const data = getStore();
+      const t = data.trucks.find(x => x.id === truckId) || CANONICAL_TRUCKS.find(x => x.id === truckId);
+      if (t) {
+        $('modal_truck').value = `${t.name} (${t.cap})`;
+      }
+    }
+
+    $('modalBackdrop').classList.add('show');
+  }
+
+  function closeModal() {
+    $('modalBackdrop').classList.remove('show');
+  }
+
+  function confirmBooking() {
+    const pickup = $('modal_pickup').value.trim();
+    const drop = $('modal_drop').value.trim();
+    const weight = Number($('modal_weight').value) || 1000;
+    const goods = $('modal_goods').value;
+    const truck = $('modal_truck').value;
+    const date = $('modal_date').value || new Date().toISOString().slice(0, 10);
+    const address = $('modal_address').value.trim();
+    const phone = $('modal_phone').value.trim();
+
+    if (!pickup || !drop || !weight || !phone) {
+      showToast('Please enter pickup, drop, weight and phone number');
+      return;
+    }
+
+    const data = getStore();
+    const id = 'SL-' + Math.floor(100000 + Math.random() * 900000);
+    const route = data.routes.find(r => r.to.toLowerCase() === drop.toLowerCase()) || { dist: 400 };
+    const amount = Math.round(route.dist * 35);
+
+    const booking = {
+      id,
+      pickup,
+      drop,
+      date,
+      weight,
+      goods,
+      truck,
+      phone,
+      address,
+      status: 'In Transit',
+      driver: 'Arun Kumar',
+      driverId: 'd1',
+      progress: 5,
+      checkpoint: pickup + ' Hub',
+      amount,
+      createdAt: new Date().toISOString()
+    };
+
+    data.bookings.unshift(booking);
+    saveStore(data);
+    localStorage.setItem('smartlorry_current', id);
+
+    closeModal();
+    renderDashboards();
+    showToast(`Booking ${id} confirmed!`);
+    navigateTo('tracking');
+  }
+
+  function submitAdvancedBooking() {
+    const pickup = $('adv_pickup_city').value.trim() || 'Coimbatore';
+    const drop = $('adv_drop_city').value.trim() || 'Chennai';
+    const weight = Number($('adv_weight').value) || 2000;
+    const goods = $('adv_goods').value;
+    const truck = $('adv_truck').value;
+    const address = $('adv_pickup_address').value.trim();
+    const phone = $('adv_receiver_phone').value.trim();
+
+    const data = getStore();
+    const id = 'SL-' + Math.floor(100000 + Math.random() * 900000);
+    const amount = Math.round(500 * 35);
+
+    const booking = {
+      id,
+      pickup,
+      drop,
+      date: new Date().toISOString().slice(0, 10),
+      weight,
+      goods,
+      truck,
+      phone,
+      address,
+      status: 'In Transit',
+      driver: 'Arun Kumar',
+      driverId: 'd1',
+      progress: 10,
+      checkpoint: pickup + ' Consolidation Dock',
+      amount,
+      createdAt: new Date().toISOString()
+    };
+
+    data.bookings.unshift(booking);
+    saveStore(data);
+    localStorage.setItem('smartlorry_current', id);
+
+    renderDashboards();
+    showToast(`Advanced Booking ${id} Created!`);
+    navigateTo('tracking');
+  }
+
+  /* ---------------- Truck Detail Modal ---------------- */
+  function viewTruckDetails(id) {
+    const data = getStore();
+    const t = data.trucks.find(x => x.id === id) || CANONICAL_TRUCKS.find(x => x.id === id);
+    if (!t) return;
+
+    const payloadVal = t.cap || t.payload || '1.25 Ton';
+    const categoryVal = t.category || t.type || 'Light Commercial';
+    const dimVal = t.dimensions || t.dim || 'Standard';
+    const rateVal = t.rate || 35;
+    const ratingVal = t.rating || 4.7;
+    const imgVal = t.img || 'truck_tata_ace.jpg';
+    const fallbackVal = t.fallbackImg || imgVal;
+    const bestForVal = t.bestFor || 'General commercial freight';
+
+    $('truckModalContent').innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="width: 100%; height: 220px; border-radius: 12px; overflow: hidden; background: #f1f5f9; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+          <img
+            src="${imgVal}"
+            alt="${t.name} freight truck"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+            onerror="this.onerror=null;this.src='${fallbackVal}';"
+          />
+        </div>
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--navy);">${t.name}</h2>
+          <div class="muted">${categoryVal} • Rated ${ratingVal} ★★★★★</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid var(--border);">
+          <div><strong>Max Payload:</strong> ${payloadVal}</div>
+          <div><strong>Freight Tariff:</strong> ₹${rateVal} / km</div>
+          <div><strong>Dimensions:</strong> ${dimVal}</div>
+          <div><strong>Telematics:</strong> GPS + FASTag Enabled</div>
+        </div>
+        <div style="font-size: 13px; color: #475569;">
+          <strong>Recommended Cargo:</strong> ${bestForVal}
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+          <button class="btn-ghost" style="color: var(--text); border-color: var(--border);" onclick="closeTruckModal()">Close</button>
+          <button class="btn-primary" onclick="closeTruckModal(); openBookingModal('${t.id}')">Hire This Vehicle</button>
+        </div>
+      </div>
+    `;
+    $('truckDetailBackdrop').classList.add('show');
+  }
+
+  function closeTruckModal() {
+    $('truckDetailBackdrop').classList.remove('show');
+  }
+
+  /* ========================================================
+     REALISTIC LIVE GPS MAP ENGINE WITH CONTINUOUS LORRY MOVEMENT
+  ======================================================== */
+  const GPS_CHECKPOINTS = [
+    { name: "Coimbatore Hub", min: 0.00, max: 0.15, cpIndex: 0 },
+    { name: "Avinashi",       min: 0.15, max: 0.30, cpIndex: 1 },
+    { name: "Salem",          min: 0.30, max: 0.50, cpIndex: 2 },
+    { name: "Villupuram",     min: 0.50, max: 0.70, cpIndex: 3 },
+    { name: "Chengalpattu",   min: 0.70, max: 0.90, cpIndex: 4 },
+    { name: "Chennai Hub",    min: 0.90, max: 1.00, cpIndex: 5 }
+  ];
+
+  let mapState = {
+    progress: 0.42,
+    isPaused: false,
+    speedFactor: 0.00065,
+    currentSpeedKmH: 58,
+    zoomScale: 1.0,
+    pathTotalLength: 0,
+    routePathEl: null,
+    truckMarkerEl: null
+  };
+
+  function ensureMapPathInitialized() {
+    mapState.routePathEl = $('activeRoutePath');
+    mapState.truckMarkerEl = $('movingTruckGroup');
+
+    if (mapState.routePathEl) {
+      try {
+        mapState.pathTotalLength = mapState.routePathEl.getTotalLength();
+      } catch (e) {
+        mapState.pathTotalLength = 850;
+      }
+    }
+  }
+
+  function runGpsAnimationLoop() {
+    if (!mapState.isPaused) {
+      mapState.progress += mapState.speedFactor;
+      if (mapState.progress > 1.0) {
+        mapState.progress = 0.0;
+      }
+      updateGpsVisuals(mapState.progress);
+    }
+    requestAnimationFrame(runGpsAnimationLoop);
+  }
+
+  function updateGpsVisuals(normProgress) {
+    if (!mapState.routePathEl || !mapState.truckMarkerEl) {
+      ensureMapPathInitialized();
+      if (!mapState.routePathEl) return;
+    }
+
+    const totalLen = mapState.pathTotalLength || 850;
+    const currentLen = normProgress * totalLen;
+    const pt = mapState.routePathEl.getPointAtLength(currentLen);
+    
+    mapState.truckMarkerEl.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+
+    let currentCp = GPS_CHECKPOINTS[0];
+    for (let cp of GPS_CHECKPOINTS) {
+      if (normProgress >= cp.min && normProgress <= cp.max) {
+        currentCp = cp;
+        break;
+      }
+    }
+
+    let statusText = "In Transit";
+    let statusBadgeClass = "badge-transit";
+    if (normProgress <= 0.10) {
+      statusText = "Dispatched";
+      statusBadgeClass = "badge-dispatched";
+    } else if (normProgress >= 0.85 && normProgress < 0.99) {
+      statusText = "Near Destination";
+      statusBadgeClass = "badge-neardestination";
+    } else if (normProgress >= 0.99) {
+      statusText = "Delivered";
+      statusBadgeClass = "badge-delivered";
+    }
+
+    const baseHour = 3 + Math.floor((1 - normProgress) * 3);
+    const baseMin = Math.floor((1 - normProgress) * 55);
+    const etaFormatted = `0${baseHour}:${baseMin < 10 ? '0' : ''}${baseMin} PM`;
+
+    const instantSpeed = Math.round(58 + Math.sin(Date.now() / 1200) * 4);
+    mapState.currentSpeedKmH = instantSpeed;
+
+    const distRem = Math.round(500 * (1 - normProgress));
+
+    if ($('hudSpeed')) $('hudSpeed').textContent = `${instantSpeed} km/h`;
+    if ($('hudCheckpoint')) $('hudCheckpoint').textContent = currentCp.name;
+    if ($('hudEta')) $('hudEta').textContent = etaFormatted;
+    if ($('hudStatus')) $('hudStatus').textContent = statusText;
+
+    const pct = Math.round(normProgress * 100);
+    if ($('dossierProgressText')) $('dossierProgressText').textContent = `${pct}%`;
+    if ($('dossierProgressBar')) $('dossierProgressBar').style.width = `${pct}%`;
+    if ($('dossierLocation')) $('dossierLocation').textContent = currentCp.name;
+    if ($('dossierEta')) $('dossierEta').textContent = etaFormatted;
+    if ($('dossierDistRem')) $('dossierDistRem').textContent = `${distRem} km`;
+    if ($('dossierStatusBadge')) {
+      $('dossierStatusBadge').textContent = statusText;
+      $('dossierStatusBadge').className = `badge ${statusBadgeClass}`;
+    }
+
+    for (let i = 0; i <= 5; i++) {
+      const node = $('cp_' + i);
+      if (node) {
+        if (normProgress >= GPS_CHECKPOINTS[i].min) {
+          node.classList.add('passed');
+        } else {
+          node.classList.remove('passed');
+        }
+      }
+    }
+
+    const popup = $('truckPopup');
+    if (popup && popup.classList.contains('show')) {
+      const container = $('mapCanvasContainer');
+      const rect = container.getBoundingClientRect();
+      const svgW = 900, svgH = 520;
+      const scaleX = rect.width / svgW;
+      const scaleY = rect.height / svgH;
+      const posX = pt.x * scaleX;
+      const posY = pt.y * scaleY;
+
+      popup.style.left = `${posX}px`;
+      popup.style.top = `${posY}px`;
+
+      if ($('popLocation')) $('popLocation').textContent = currentCp.name;
+      if ($('popSpeed')) $('popSpeed').textContent = `${instantSpeed} km/h`;
+      if ($('popProgress')) $('popProgress').textContent = `${pct}%`;
+      if ($('popEta')) $('popEta').textContent = etaFormatted;
+      if ($('popBadge')) {
+        $('popBadge').textContent = statusText;
+        $('popBadge').className = `badge ${statusBadgeClass}`;
+      }
+    }
+
+    const curId = localStorage.getItem('smartlorry_current') || 'SL-159620';
+    try {
+      const data = getStore();
+      const b = data.bookings.find(x => x.id === curId);
+      if (b) {
+        b.progress = pct;
+        b.checkpoint = currentCp.name;
+        b.status = statusText;
+        saveStore(data);
+      }
+    } catch(e) {}
+  }
+
+  function toggleMapAnimation() {
+    mapState.isPaused = !mapState.isPaused;
+    const btn = $('btnToggleAnim');
+    const ctrlBtn = $('ctrlPauseBtn');
+    if (mapState.isPaused) {
+      if (btn) btn.textContent = '▶ Resume GPS';
+      if (ctrlBtn) ctrlBtn.textContent = '▶';
+      showToast('GPS Telematics Paused');
+    } else {
+      if (btn) btn.textContent = '⏸ Pause GPS';
+      if (ctrlBtn) ctrlBtn.textContent = '⏸';
+      showToast('GPS Telematics Resumed');
+    }
+  }
+
+  function zoomMap(delta) {
+    mapState.zoomScale = Math.max(0.85, Math.min(1.8, mapState.zoomScale + delta));
+    const svg = $('gpsSvgMap');
+    if (svg) {
+      svg.style.transform = `scale(${mapState.zoomScale})`;
+    }
+  }
+
+  function recenterMap() {
+    mapState.zoomScale = 1.0;
+    const svg = $('gpsSvgMap');
+    if (svg) {
+      svg.style.transform = 'scale(1.0)';
+    }
+    showToast('Map view recentered');
+  }
+
+  function handleTruckClick(event) {
+    event.stopPropagation();
+    const popup = $('truckPopup');
+    if (popup) {
+      popup.classList.toggle('show');
+    }
+  }
+
+  function closeTruckPopup() {
+    const popup = $('truckPopup');
+    if (popup) {
+      popup.classList.remove('show');
+    }
+  }
+
+  function triggerFastForwardDemo() {
+    mapState.progress = Math.min(1.0, mapState.progress + 0.18);
+    updateGpsVisuals(mapState.progress);
+    showToast('Advancing to next corridor checkpoint');
+  }
+
+  function contactDriverDemo() {
+    alert('📞 SMARTLORRY TELEMATICS DISPATCH\n=============================\nDriver: Arun Kumar\nVehicle: 14ft Eicher Freight Truck\nDirect In-Cab Radio: +91 99001 12233\nSatellite Speed: ' + mapState.currentSpeedKmH + ' km/h\nCorridor: NH-544 / NH-48');
+  }
+
+  function selectActiveTrackingPrompt() {
+    const data = getStore();
+    if (data.bookings.length === 0) {
+      showToast('No shipments available to track');
+      return;
+    }
+    const list = data.bookings.map((b, i) => `${i + 1}. ${b.id} (${b.pickup} -> ${b.drop}) [${b.status}]`).join('\n');
+    const pick = prompt(`Select shipment number to track:\n\n${list}`, '1');
+    if (pick) {
+      const idx = parseInt(pick, 10) - 1;
+      if (data.bookings[idx]) {
+        const b = data.bookings[idx];
+        localStorage.setItem('smartlorry_current', b.id);
+        if ($('dossierId')) $('dossierId').textContent = b.id;
+        if ($('popTrackId')) $('popTrackId').textContent = b.id;
+        mapState.progress = (b.progress || 20) / 100;
+        showToast(`Tracking switched to ${b.id}`);
+      }
+    }
+  }
+
+  function driverPingLocation() {
+    mapState.progress = Math.min(1.0, mapState.progress + 0.10);
+    updateGpsVisuals(mapState.progress);
+    showToast('GPS Milestone Ping broadcasted to Central Hub!');
+  }
+
+  /* ---------------- Dashboards: Customer, Driver, Admin ---------------- */
+  function renderDashboards() {
+    const data = getStore();
+    const bookings = data.bookings || [];
+
+    const total = bookings.length;
+    const active = bookings.filter(b => b.status !== 'Delivered').length;
+    const delivered = bookings.filter(b => b.status === 'Delivered').length;
+
+    $('custStats').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--info-light); color: var(--info);">📦</div>
+        <div><div class="stat-val">${total}</div><div class="stat-lbl">TOTAL BOOKINGS</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--warning-light); color: var(--warning);">🚛</div>
+        <div><div class="stat-val">${active}</div><div class="stat-lbl">ACTIVE SHIPMENTS</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--success-light); color: var(--success);">✅</div>
+        <div><div class="stat-val">${delivered}</div><div class="stat-lbl">DELIVERED</div></div>
+      </div>
+    `;
+
+    const myBookingsTbody = $('myBookings');
+    myBookingsTbody.innerHTML = '';
+    bookings.forEach(b => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${b.id}</strong></td>
+        <td>${b.pickup} ➔ ${b.drop}</td>
+        <td>${b.date}</td>
+        <td>${b.truck}</td>
+        <td><span class="badge badge-${b.status.toLowerCase().replace(/\s+/g, '')}">${b.status}</span></td>
+        <td>${b.driver || '<span class="muted">Unassigned</span>'}</td>
+        <td>
+          <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="startTrackingShipment('${b.id}')">Track</button>
+          <button class="btn-outline" style="padding: 6px 12px; font-size: 12px; margin-left: 4px;" onclick="viewBookingDetails('${b.id}')">View</button>
+        </td>
+      `;
+      myBookingsTbody.appendChild(tr);
+    });
+
+    const unassigned = bookings.filter(b => !b.driverId);
+    $('driverLoads').innerHTML = unassigned.length === 0 ? '<div class="muted">No unassigned loads currently.</div>' : '';
+    unassigned.forEach(b => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      d.style.padding = '12px';
+      d.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>${b.id}</strong> • ${b.truck}
+            <div class="muted" style="font-size: 13px;">${b.pickup} ➔ ${b.drop} (${b.weight} kg)</div>
+          </div>
+          <button class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="driverAcceptLoad('${b.id}')">Accept Load</button>
+        </div>
+      `;
+      $('driverLoads').appendChild(d);
+    });
+
+    const driverActive = bookings.filter(b => b.driverId === 'd1');
+    $('driverActiveTrips').innerHTML = driverActive.length === 0 ? '<div class="muted">No active trips assigned to you.</div>' : '';
+    driverActive.forEach(b => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      d.style.padding = '12px';
+      d.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>${b.id}</strong> — ${b.pickup} ➔ ${b.drop}
+            <div class="muted" style="font-size: 12px;">Status: ${b.status} (${b.progress || 0}%) • ${b.checkpoint || 'En Route'}</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn-outline" style="padding: 6px 10px; font-size: 12px;" onclick="driverAdvanceProgress('${b.id}', 15)">+15% GPS</button>
+            <button class="btn-primary" style="padding: 6px 10px; font-size: 12px;" onclick="driverMarkDelivered('${b.id}')">Deliver</button>
+          </div>
+        </div>
+      `;
+      $('driverActiveTrips').appendChild(d);
+    });
+
+    $('adminStats').innerHTML = `
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">📊</div>
+        <div><div class="stat-val">${bookings.length}</div><div class="stat-lbl">TOTAL FREIGHT JOBS</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #fef3c7; color: #d97706;">🚚</div>
+        <div><div class="stat-val">${data.drivers.length}</div><div class="stat-lbl">VERIFIED DRIVERS</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">💰</div>
+        <div><div class="stat-val">₹${bookings.reduce((sum, b) => sum + (b.amount || 15000), 0).toLocaleString()}</div><div class="stat-lbl">GMV VALUE</div></div>
+      </div>
+    `;
+
+    const adminFleetTbody = $('adminFleetTbody');
+    if (adminFleetTbody) {
+      adminFleetTbody.innerHTML = '';
+      bookings.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.id}</strong></td>
+          <td>${b.pickup} ➔ ${b.drop}</td>
+          <td>${b.truck}</td>
+          <td><strong style="color: var(--orange);">${b.checkpoint || 'Hub'}</strong> (${b.progress || 0}%)</td>
+          <td><span class="badge badge-${b.status.toLowerCase().replace(/\s+/g, '')}">${b.status}</span></td>
+          <td>
+            <select style="padding: 4px 8px; font-size: 12px;" onchange="adminAssignDriver('${b.id}', this.value)">
+              <option value="">Unassigned</option>
+              ${data.drivers.map(d => `<option value="${d.id}" ${b.driverId === d.id ? 'selected' : ''}>${d.name}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <button class="btn-primary" style="padding: 4px 8px; font-size: 11px;" onclick="startTrackingShipment('${b.id}')">Live GPS</button>
+            <button class="btn-ghost" style="color: var(--danger); padding: 4px 8px; font-size: 11px; margin-left:4px;" onclick="adminDeleteBooking('${b.id}')">Delete</button>
+          </td>
+        `;
+        adminFleetTbody.appendChild(tr);
+      });
+    }
+  }
+
+  function startTrackingShipment(id) {
+    localStorage.setItem('smartlorry_current', id);
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (b) {
+      if ($('dossierId')) $('dossierId').textContent = b.id;
+      if ($('popTrackId')) $('popTrackId').textContent = b.id;
+      mapState.progress = (b.progress || 20) / 100;
+    }
+    navigateTo('tracking');
+    showToast(`Tracking live telemetry for ${id}`);
+  }
+
+  function driverAcceptLoad(id) {
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (b) {
+      b.driverId = 'd1';
+      b.driver = 'Arun Kumar';
+      b.status = 'In Transit';
+      b.progress = 20;
+      b.checkpoint = 'Avinashi';
+      saveStore(data);
+      renderDashboards();
+      showToast(`Load ${id} accepted!`);
+    }
+  }
+
+  function driverAdvanceProgress(id, inc) {
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (b) {
+      b.progress = Math.min(100, (b.progress || 0) + inc);
+      if (b.progress >= 100) {
+        b.status = 'Delivered';
+        b.checkpoint = b.drop + ' Hub';
+      } else {
+        b.status = 'In Transit';
+      }
+      saveStore(data);
+      renderDashboards();
+      showToast(`Progress for ${id} updated to ${b.progress}%`);
+    }
+  }
+
+  function driverMarkDelivered(id) {
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (b) {
+      b.progress = 100;
+      b.status = 'Delivered';
+      b.checkpoint = b.drop + ' Hub';
+      saveStore(data);
+      renderDashboards();
+      showToast(`Trip ${id} completed!`);
+    }
+  }
+
+  function adminAssignDriver(id, driverId) {
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (b) {
+      const driver = data.drivers.find(d => d.id === driverId);
+      b.driverId = driverId || null;
+      b.driver = driver ? driver.name : '';
+      if (driver && b.status === 'Pending') b.status = 'In Transit';
+      saveStore(data);
+      renderDashboards();
+      showToast(driver ? `Driver ${driver.name} assigned` : 'Driver unassigned');
+    }
+  }
+
+  function adminDeleteBooking(id) {
+    if (confirm(`Are you sure you want to delete shipment ${id}?`)) {
+      const data = getStore();
+      data.bookings = data.bookings.filter(x => x.id !== id);
+      saveStore(data);
+      renderDashboards();
+      showToast(`Booking ${id} deleted`);
+    }
+  }
+
+  function viewBookingDetails(id) {
+    const data = getStore();
+    const b = data.bookings.find(x => x.id === id);
+    if (!b) return;
+
+    alert(`📋 SMARTLORRY SHIPMENT INVOICE\n=============================\nID: ${b.id}\nCorridor: ${b.pickup} ➔ ${b.drop}\nStatus: ${b.status}\nProgress: ${b.progress || 0}%\nCargo: ${b.goods || 'General'} (${b.weight} kg)\nVehicle: ${b.truck}\nAssigned Driver: ${b.driver || 'Arun Kumar'}\nPickup Date: ${b.date}\nContact Phone: ${b.phone}\nDelivery Address: ${b.address}\nEst. Fare: ₹${(b.amount || 15000).toLocaleString()}`);
+  }
+
+  /* ---------------- Auth Simulation ---------------- */
+  function openAuthModal() {
+    renderAuthForm('login');
+    $('authBackdrop').classList.add('show');
+  }
+
+  function closeAuthModal() {
+    $('authBackdrop').classList.remove('show');
+  }
+
+  function renderAuthForm(mode) {
+    $('authTitle').textContent = mode === 'login' ? 'Account Login' : 'Create an Account';
+    if (mode === 'login') {
+      $('authBody').innerHTML = `
+        <div class="form-group">
+          <label>Email or Mobile</label>
+          <input id="auth_user" type="text" value="admin@smartlorry.com" />
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label>Password</label>
+          <input id="auth_pass" type="password" value="password123" />
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label>Login As Role</label>
+          <select id="auth_role">
+            <option value="customer">Customer (Shipper)</option>
+            <option value="driver">Driver (Transporter)</option>
+            <option value="admin" selected>Operations Admin</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button class="btn-primary" style="flex: 1;" onclick="handleLogin()">Sign In</button>
+          <button class="btn-ghost" style="color: var(--text); border-color: var(--border);" onclick="renderAuthForm('register')">Register</button>
+        </div>
+      `;
+    } else {
+      $('authBody').innerHTML = `
+        <div class="form-group">
+          <label>Full Name / Company</label>
+          <input id="reg_name" type="text" placeholder="ACME Enterprises" />
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label>Email Address</label>
+          <input id="reg_email" type="text" placeholder="contact@acme.com" />
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label>Role</label>
+          <select id="reg_role">
+            <option value="customer">Shipper / Customer</option>
+            <option value="driver">Truck Driver</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button class="btn-primary" style="flex: 1;" onclick="handleRegister()">Create Account</button>
+          <button class="btn-ghost" style="color: var(--text); border-color: var(--border);" onclick="renderAuthForm('login')">Back to Login</button>
+        </div>
+      `;
+    }
+  }
+
+  function handleLogin() {
+    const user = $('auth_user').value || 'User';
+    const role = $('auth_role').value || 'customer';
+    localStorage.setItem('smartlorry_user', JSON.stringify({ name: user, role }));
+    $('currentUserLabel').textContent = user.split('@')[0];
+    closeAuthModal();
+    showToast(`Logged in as ${role.toUpperCase()}`);
+
+    if (role === 'admin') navigateTo('dash_admin');
+    else if (role === 'driver') navigateTo('dash_driver');
+    else navigateTo('dash_customer');
+  }
+
+  function handleRegister() {
+    const name = $('reg_name').value || 'New User';
+    const role = $('reg_role').value || 'customer';
+    localStorage.setItem('smartlorry_user', JSON.stringify({ name, role }));
+    $('currentUserLabel').textContent = name;
+    closeAuthModal();
+    showToast(`Account registered as ${role}`);
+    navigateTo(role === 'driver' ? 'dash_driver' : 'dash_customer');
+  }
+
+  /* ---------------- Search Filter ---------------- */
+  $('bookingSearch').addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    document.querySelectorAll('#myBookings tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  /* ---------------- Initialization ---------------- */
+  function renderAll() {
+    renderTrucks();
+    renderRoutes();
+    renderDashboards();
+    estimateFare();
+    ensureMapPathInitialized();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    $('pickup_date').value = tomorrow.toISOString().slice(0, 10);
+    $('adv_pickup_datetime').value = tomorrow.toISOString().slice(0, 16);
+
+    renderAll();
+
+    try {
+      const u = JSON.parse(localStorage.getItem('smartlorry_user'));
+      if (u && u.name) $('currentUserLabel').textContent = u.name.split('@')[0];
+    } catch (e) {}
+
+    handleHashChange();
+
+    // Start Live GPS Telematics Moving Lorry Animation
+    runGpsAnimationLoop();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeTruckModal();
+      closeAuthModal();
+      closeTruckPopup();
+    }
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach(b => {
+    b.addEventListener('click', (e) => {
+      if (e.target === b) {
+        closeModal();
+        closeTruckModal();
+        closeAuthModal();
+      }
+    });
+  });
+  </script>
+</body>
+</html>

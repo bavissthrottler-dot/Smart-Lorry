@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Fleet Operations — SmartLorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #ff6b00;
+      --navy: #0d1b2a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .nav-links a { margin-left: 14px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: var(--orange); }
+    .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th { background: #f1f5f9; text-align: left; padding: 12px; font-size: 13px; font-weight: 700; color: #475569; }
+    td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    select, input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; }
+    .btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 12px; }
+    .btn-danger { background: #fee2e2; color: #ef4444; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">🚚 SmartLorry <span style="font-size: 14px; color: var(--muted); font-weight: 500;">/ Admin Operations</span></div>
+      <div class="nav-links">
+        <a href="index.html">← Site</a>
+        <a href="dashboard.html">Customer Hub</a>
+        <a href="driver.html">Driver Portal</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2 style="font-size: 18px; color: var(--navy); margin-bottom: 6px;">Manage Freight Shipments & Driver Allocation</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Real-time dispatch assignments and status override.</p>
+
+      <div style="overflow-x: auto;">
+        <table id="adminTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Corridor</th>
+              <th>Vehicle</th>
+              <th>Status</th>
+              <th>Assign Driver</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getStore() {
+      try {
+        const rawData = localStorage.getItem('smartlorry_data');
+        if (rawData) return JSON.parse(rawData);
+      } catch (e) {}
+      return { bookings: [], drivers: [] };
+    }
+
+    function saveStore(data) {
+      localStorage.setItem('smartlorry_data', JSON.stringify(data));
+      localStorage.setItem('smartlorry_bookings', JSON.stringify(data.bookings || []));
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const data = getStore();
+      const tbody = document.querySelector('#adminTable tbody');
+      tbody.innerHTML = '';
+
+      if ((data.bookings || []).length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--muted); padding: 20px;">No bookings found.</td></tr>';
+        return;
+      }
+
+      data.bookings.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.id}</strong></td>
+          <td>${b.pickup} ➔ ${b.drop}</td>
+          <td>${b.truck}</td>
+          <td>
+            <select onchange="updateStatus('${b.id}', this.value)">
+              <option ${b.status==='Pending'?'selected':''}>Pending</option>
+              <option ${b.status==='Assigned'?'selected':''}>Assigned</option>
+              <option ${b.status==='In Transit'?'selected':''}>In Transit</option>
+              <option ${b.status==='Delivered'?'selected':''}>Delivered</option>
+            </select>
+          </td>
+          <td>
+            <select onchange="assignDriver('${b.id}', this.value)">
+              <option value="">-- Assign Driver --</option>
+              <option value="Arun Kumar" ${b.driver==='Arun Kumar'?'selected':''}>Arun Kumar</option>
+              <option value="Senthil Nathan" ${b.driver==='Senthil Nathan'?'selected':''}>Senthil Nathan</option>
+              <option value="Karthik Raja" ${b.driver==='Karthik Raja'?'selected':''}>Karthik Raja</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-outline" onclick="viewDetails('${b.id}')">View</button>
+            <button class="btn btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateStatus(id, st) {
+      const data = getStore();
+      const b = data.bookings.find(x => x.id === id);
+      if (b) {
+        b.status = st;
+        if (st === 'Delivered') b.progress = 100;
+        saveStore(data);
+      }
+    }
+
+    function assignDriver(id, driverName) {
+      const data = getStore();
+      const b = data.bookings.find(x => x.id === id);
+      if (b) {
+        b.driver = driverName;
+        b.driverId = driverName ? 'd1' : null;
+        if (driverName && b.status === 'Pending') b.status = 'Assigned';
+        saveStore(data);
+      }
+    }
+
+    function deleteBooking(id) {
+      if (!confirm('Delete booking ' + id + '?')) return;
+      const data = getStore();
+      data.bookings = data.bookings.filter(x => x.id !== id);
+      saveStore(data);
+    }
+
+    function viewDetails(id) {
+      const b = (getStore().bookings || []).find(x => x.id === id) || {};
+      alert(JSON.stringify(b, null, 2));
+    }
+
+    window.addEventListener('load', renderAdmin);
+  </script>
+</body>
+</html>
